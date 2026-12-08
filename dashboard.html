@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GRUVORA GLOBAL EXIM</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-layout">
+
+  <!-- Left Sidebar Column -->
+  <aside class="sidebar">
+    <div class="sidebar-logo-box">
+      <img src="logo.jpg" alt="Gruvora Global Exim Logo" class="sidebar-logo">
+    </div>
+
+    <ul class="sidebar-menu">
+      <li>
+        <a href="javascript:void(0)" class="menu-item active" onclick="showUnderProcess('Home', this)">Home</a>
+      </li>
+
+      <!-- Booking Submenu -->
+      <li class="sidebar-dropdown">
+        <a href="javascript:void(0)" class="menu-item" onclick="toggleBookingMenu()">Booking ▾</a>
+        <ul id="bookingSubmenu" class="sidebar-submenu">
+          <li><a href="javascript:void(0)" onclick="showUnderProcess('Export Booking', this)">Export</a></li>
+          <li><a href="javascript:void(0)" onclick="showUnderProcess('Import Booking', this)">Import</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="javascript:void(0)" class="menu-item" onclick="showAddFriends(this)">Add Friends</a>
+      </li>
+
+      <li class="logout-item">
+        <a href="javascript:void(0)" onclick="logoutUser()" class="menu-item logout-btn">Log Out</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Right Main Content Area -->
+  <main class="dashboard-content">
+    
+    <!-- 1. Default Welcome Banner -->
+    <div id="welcomeBox" class="welcome-banner">
+      <h1 id="dashUserGreeting">Welcome to GRUVORA GLOBAL EXIM</h1>
+      <p>Use the menu on the left to explore <strong>Home</strong>, <strong>Booking (Export / Import)</strong>, or <strong>Add Friends</strong>.</p>
+    </div>
+
+    <!-- 2. Under Process Box -->
+    <div id="underProcessBox" class="card status-card" style="display: none;">
+      <span id="sectionBadge" class="section-badge">Home</span>
+      <img src="logo.jpg" alt="Gruvora Global Exim Logo" class="large-status-logo">
+      <h2 class="status-title">Website is Under Process!</h2>
+      <p class="status-msg">
+        Please try again after some days!<br><br>
+        <strong>You will be notified when ready, be happy!💫</strong>
+      </p>
+    </div>
+
+    <!-- 3. Add Friends Section -->
+    <div id="addFriendsBox" class="card friends-card" style="display: none;">
+      <img src="logo.jpg" alt="Gruvora Global Exim Logo" class="mini-logo" style="display:block; margin: 0 auto 10px;">
+      <h2 style="text-align:center;">Add Friends</h2>
+      <p class="subtitle" style="text-align:center; margin-bottom: 18px;">Add as many friends as you wish with their Name & Mobile Number</p>
+
+      <form id="friendsForm">
+        <div id="friendsInputsContainer">
+          <div class="friend-row">
+            <input type="text" class="friend-name" placeholder="Friend's Full Name" required>
+            <input type="tel" class="friend-mobile" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required>
+          </div>
+        </div>
+
+        <button type="button" id="addMoreFriendBtn" class="btn btn-outline">+ Add Another Friend</button>
+        <button type="submit" class="btn">Save Friends</button>
+      </form>
+
+      <p id="friendsSuccessMsg" class="success-text"></p>
+
+      <!-- List of Added Friends -->
+      <div id="savedFriendsSection" style="display:none; margin-top: 20px;">
+        <h3 class="saved-title">Added Friends List</h3>
+        <ul id="savedFriendsList" class="friends-list"></ul>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

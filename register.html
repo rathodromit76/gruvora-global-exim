@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - GRUVORA GLOBAL EXIM</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="world-bg-body">
+
+  <div class="card">
+    <div class="mini-header">
+      <img src="logo.jpg" alt="Logo" class="mini-logo">
+      <h2>Create an Account</h2>
+      <p class="subtitle">Join GRUVORA GLOBAL EXIM</p>
+    </div>
+    
+    <form id="registerForm">
+      <div class="input-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Create a password" required>
+          <button type="button" class="toggle-eye" onclick="togglePassword('password', this)" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+          <button type="button" class="toggle-eye" onclick="togglePassword('confirmPassword', this)" title="Show/Hide Password">👁️</button>
+        </div>
+        <small id="passwordError" class="error-text"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="captchaInput">Security Check (CAPTCHA)</label>
+        <div class="captcha-row">
+          <span id="captchaQuestion" class="captcha-box"></span>
+          <button type="button" id="refreshCaptcha" class="refresh-btn" title="New CAPTCHA">↻</button>
+        </div>
+        <input type="number" id="captchaInput" placeholder="Enter the answer" required>
+        <small id="captchaError" class="error-text"></small>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+      <p class="switch-link">Already registered? <a href="login.html">Log In here</a></p>
+    </form>
+  </div>
+
+  <!-- Success Pop-up Modal -->
+  <div id="popupModal" class="modal">
+    <div class="modal-content">
+      <div class="checkmark">✔</div>
+      <h3>Registration Successful!</h3>
+      <p id="welcomeText">You have registered successfully.</p>
+      <button id="continueBtn" class="btn">Continue to Dashboard</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

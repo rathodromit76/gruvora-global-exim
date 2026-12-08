@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - GRUVORA GLOBAL EXIM</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="world-bg-body">
+
+  <div class="card thankyou-card">
+    <img src="logo.jpg" alt="Gruvora Global Exim Logo" class="brand-logo">
+    <h1 class="company-name">Thank You!</h1>
+    <p class="founder-name">GRUVORA GLOBAL EXIM</p>
+
+    <div class="divider"></div>
+
+    <p class="thankyou-msg">
+      You have been logged out safely.<br>
+      Thank you for visiting <strong>GRUVORA GLOBAL EXIM</strong>. We look forward to connecting global trade with you soon!
+    </p>
+
+    <a href="login.html" class="btn">Log In Again</a>
+  </div>
+
+  <script>
+    sessionStorage.removeItem("gruvoraLoggedIn");
+  </script>
+</body>
+</html>
